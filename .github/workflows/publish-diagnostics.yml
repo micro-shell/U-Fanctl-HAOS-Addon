@@ -31,4 +31,4 @@ jobs:
           context: ./ufanctl-diagnostics
           platforms: linux/amd64
           push: true
-          tags: ghcr.io/micro-shell/ufanctl-haos-diagnostics:0.1.1
+          tags: ghcr.io/micro-shell/ufanctl-haos-diagnostics:0.2.1
