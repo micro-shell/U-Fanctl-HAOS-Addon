@@ -1,5 +1,5 @@
 name: "U-Fanctl Rust Dry Run"
-version: "0.2.1"
+version: "0.2.2"
 slug: "ufanctl_rust_dryrun"
 description: "Rust fan controller simulation; no I2C access or hardware writes"
 arch:
