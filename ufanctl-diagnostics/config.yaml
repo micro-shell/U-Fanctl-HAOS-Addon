@@ -1,5 +1,5 @@
 name: "U-Fanctl HAOS Hardware Diagnostics"
-version: "0.1.1"
+version: "0.2.1"
 slug: "ufanctl_diagnostics"
 description: "Read-only HS-201P CPU sensor diagnostics; does not run fan controller"
 arch:
