@@ -1,0 +1,14 @@
+name: "U-Fanctl Rust Dry Run"
+version: "0.2.0"
+slug: "ufanctl_rust_dryrun"
+description: "Rust fan control dry-run: no hardware writes, no I2C device access"
+arch:
+  - amd64
+image: "ghcr.io/micro-shell/ufanctl-rust-dryrun"
+startup: application
+boot: manual
+init: true
+host_network: false
+ports: {}
+options: {}
+schema: {}
