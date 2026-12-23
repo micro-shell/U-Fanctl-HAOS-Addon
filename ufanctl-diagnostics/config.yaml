@@ -1,0 +1,16 @@
+name: "U-Fanctl HAOS Hardware Diagnostics"
+version: "0.1.0"
+slug: "ufanctl_diagnostics"
+description: "Read-only HS-201P CPU sensor diagnostics; does not run fan controller"
+arch:
+  - amd64
+startup: application
+boot: manual
+init: true
+host_network: false
+privileged: []
+ports: {}
+options:
+  interval: 30
+schema:
+  interval: "int(10,300)"
