@@ -20,7 +20,7 @@ jobs:
         shell: bash
         run: |
           grep -Eq 'const ALLOW_HARDWARE_WRITES: bool = false;' source/src/hardware/fan_i2c.rs
-          if grep -Eq 'const ALLOW_HARDWARE_WRITES: bool = true;' source/src/hardware/fan_i2c.rs; then exit 1; fi
+          ! grep -Eq 'const ALLOW_HARDWARE_WRITES: bool = true;' source/src/hardware/fan_i2c.rs
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
       - name: Log in to GHCR
@@ -36,4 +36,4 @@ jobs:
           file: ./ufanctl-rust-dryrun/Dockerfile
           platforms: linux/amd64
           push: true
-          tags: ghcr.io/micro-shell/ufanctl-rust-dryrun:0.2.0
+          tags: ghcr.io/micro-shell/ufanctl-rust-dryrun:0.2.1
