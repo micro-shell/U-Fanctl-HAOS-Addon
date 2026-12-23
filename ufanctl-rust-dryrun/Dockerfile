@@ -3,6 +3,7 @@ WORKDIR /source
 COPY source/Cargo.toml source/Cargo.lock source/build.rs ./
 COPY source/src ./src
 COPY source/webui ./webui
+COPY source/openapi.json ./openapi.json
 RUN cargo build --locked --release
 
 FROM debian:bookworm-slim
