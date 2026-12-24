@@ -1,7 +1,7 @@
 name: "U-Fanctl Rust Dry Run"
-version: "0.2.2"
+version: "0.2.3"
 slug: "ufanctl_rust_dryrun"
-description: "Rust fan controller simulation; no I2C access or hardware writes"
+description: "Read-only Ingress preview of U-Fanctl Rust dry-run; no hardware writes"
 arch:
   - amd64
 image: "ghcr.io/micro-shell/ufanctl-rust-dryrun"
@@ -10,5 +10,11 @@ boot: manual
 init: true
 host_network: false
 ports: {}
+ingress: true
+ingress_port: 8099
+panel_icon: mdi:fan
+panel_title: U-Fanctl
+panel_admin: true
+homeassistant: "2026.12.0"
 options: {}
 schema: {}
