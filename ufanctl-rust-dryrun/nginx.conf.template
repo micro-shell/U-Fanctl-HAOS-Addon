@@ -1,6 +1,6 @@
 worker_processes 1;
 pid /run/u-fanctl/nginx.pid;
-error_log /dev/stderr warn;
+error_log /run/u-fanctl/nginx-error.log warn;
 events { worker_connections 128; }
 http {
     access_log off;
