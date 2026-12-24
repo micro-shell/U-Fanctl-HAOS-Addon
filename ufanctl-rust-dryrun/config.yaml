@@ -1,5 +1,5 @@
 name: "U-Fanctl Rust Dry Run"
-version: "0.2.5"
+version: "0.2.6"
 slug: "ufanctl_rust_dryrun"
 description: "Read-only Ingress preview, simulated PWM only"
 arch:
@@ -16,9 +16,14 @@ panel_icon: mdi:fan
 panel_title: U-Fanctl
 panel_admin: true
 homeassistant: "2026.12.0"
+homeassistant_api: true
 options:
   ssd_temperature_entity: "sensor.haos_ssd_256gb_2024080106664_temperature"
+  ssd_standby_entity: "binary_sensor.haos_ssd_256gb_2024080106664_standby"
   hdd_temperature_entity: "sensor.haos_wdc_wd20ezrz_60z5hb0_wd_wcc4m2jv68t8_temperature"
+  hdd_standby_entity: "binary_sensor.haos_wdc_wd20ezrz_60z5hb0_wd_wcc4m2jv68t8_standby"
 schema:
-  ssd_temperature_entity: "str?"
-  hdd_temperature_entity: "str?"
+  ssd_temperature_entity: str
+  ssd_standby_entity: str
+  hdd_temperature_entity: str
+  hdd_standby_entity: str
