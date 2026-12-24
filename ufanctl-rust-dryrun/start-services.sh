@@ -10,7 +10,7 @@ shutdown() {
   wait "$rust_pid" 2>/dev/null || true
   wait "$proxy_pid" 2>/dev/null || true
 }
-trap shutdown TERM INT
+trap 'shutdown; exit 0' TERM INT
 wait -n "$rust_pid" "$proxy_pid" || true
 shutdown
 exit 1

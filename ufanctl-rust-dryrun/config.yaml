@@ -1,7 +1,7 @@
 name: "U-Fanctl Rust Dry Run"
-version: "0.2.4"
+version: "0.2.5"
 slug: "ufanctl_rust_dryrun"
-description: "Read-only Ingress preview of U-Fanctl Rust dry-run; no hardware writes"
+description: "Read-only Ingress preview, simulated PWM only"
 arch:
   - amd64
 image: "ghcr.io/micro-shell/ufanctl-rust-dryrun"
