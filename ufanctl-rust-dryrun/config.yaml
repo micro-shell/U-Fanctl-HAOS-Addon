@@ -16,5 +16,9 @@ panel_icon: mdi:fan
 panel_title: U-Fanctl
 panel_admin: true
 homeassistant: "2026.12.0"
-options: {}
-schema: {}
+options:
+  ssd_temperature_entity: "sensor.haos_ssd_256gb_2024080106664_temperature"
+  hdd_temperature_entity: "sensor.haos_wdc_wd20ezrz_60z5hb0_wd_wcc4m2jv68t8_temperature"
+schema:
+  ssd_temperature_entity: "str?"
+  hdd_temperature_entity: "str?"
