@@ -29,39 +29,56 @@ jobs:
           echo "Rust source commit:"
           git -C source rev-parse HEAD
 
-      - name: Verify release version
+      - name: Verify release configuration
         shell: bash
         run: |
-          grep -Eq '^version: "0\.2\.6"$' \
-            ufanctl-rust-dryrun/config.yaml
+          set -euo pipefail
 
-          grep -Eq '^homeassistant_api: true$' \
-            ufanctl-rust-dryrun/config.yaml
+          CONFIG=ufanctl-rust-dryrun/config.yaml
+
+          if ! grep -Eq '^version: ["'\'']?0\.2\.6["'\'']?$' "$CONFIG"; then
+            echo "::error::Add-on version must be 0.2.6"
+            exit 1
+          fi
+
+          if ! grep -Eq '^homeassistant_api: true$' "$CONFIG"; then
+            echo "::error::homeassistant_api must be enabled"
+            exit 1
+          fi
+
+          echo "OK: Release configuration"
 
       - name: Enforce hardware safety locks
         shell: bash
         run: |
           set -euo pipefail
 
-          grep -Eq \
-            'const ALLOW_HARDWARE_WRITES: bool = false;' \
-            source/src/hardware/fan_i2c.rs
+          FAN=source/src/hardware/fan_i2c.rs
+          ATA=source/src/hardware/disk_ata.rs
 
-          grep -Eq \
-            'const ALLOW_ATA_SG_IO: bool = false;' \
-            source/src/hardware/disk_ata.rs
+          if ! grep -Fq \
+            'const ALLOW_HARDWARE_WRITES: bool = false;' "$FAN"; then
+            echo "::error::PWM hardware write lock missing"
+            exit 1
+          fi
+          echo "OK: PWM hardware writes disabled"
 
-          if grep -Eq \
-            'const ALLOW_HARDWARE_WRITES: bool = true;' \
-            source/src/hardware/fan_i2c.rs; then
-            echo "ERROR: Hardware writes enabled"
+          if ! grep -Fq \
+            'const ALLOW_ATA_SG_IO: bool = false;' "$ATA"; then
+            echo "::error::ATA SG_IO safety lock missing"
+            exit 1
+          fi
+          echo "OK: ATA SG_IO disabled"
+
+          if grep -Fq \
+            'const ALLOW_HARDWARE_WRITES: bool = true;' "$FAN"; then
+            echo "::error::Hardware writes enabled"
             exit 1
           fi
 
-          if grep -Eq \
-            'const ALLOW_ATA_SG_IO: bool = true;' \
-            source/src/hardware/disk_ata.rs; then
-            echo "ERROR: ATA SG_IO enabled"
+          if grep -Fq \
+            'const ALLOW_ATA_SG_IO: bool = true;' "$ATA"; then
+            echo "::error::ATA SG_IO enabled"
             exit 1
           fi
 
@@ -72,28 +89,38 @@ jobs:
         run: |
           set -euo pipefail
 
-          test -f \
-            source/src/hardware/ha_disk_temperature.rs
+          check_file() {
+            if [ ! -f "$1" ]; then
+              echo "::error::Missing file: $1"
+              exit 1
+            fi
+            echo "OK file: $1"
+          }
 
-          grep -q \
-            'pub mod ha_disk_temperature;' \
-            source/src/hardware/mod.rs
+          check_pattern() {
+            if ! grep -Fq "$2" "$1"; then
+              echo "::error::Missing pattern '$2' in $1"
+              exit 1
+            fi
+            echo "OK pattern: $2"
+          }
 
-          grep -q \
-            'HomeAssistantDiskSensor::new' \
-            source/src/main.rs
+          check_file source/src/hardware/ha_disk_temperature.rs
 
-          grep -q \
-            'new_display_only' \
-            source/src/main.rs
+          check_pattern source/src/hardware/mod.rs \
+            'pub mod ha_disk_temperature;'
 
-          grep -q \
-            'new_display_only' \
-            source/src/service/temperature.rs
+          check_pattern source/src/main.rs \
+            'HomeAssistantDiskSensor::new'
 
-          grep -q \
-            'SUPERVISOR_TOKEN' \
-            source/src/hardware/ha_disk_temperature.rs
+          check_pattern source/src/main.rs \
+            'new_display_only'
+
+          check_pattern source/src/service/temperature.rs \
+            'new_display_only'
+
+          check_pattern source/src/hardware/ha_disk_temperature.rs \
+            'SUPERVISOR_TOKEN'
 
           echo "HA read-only integration verified"
 
@@ -102,14 +129,19 @@ jobs:
         run: |
           set -euo pipefail
 
+          CONFIG=ufanctl-rust-dryrun/config.yaml
+
           for field in \
             ssd_temperature_entity \
             ssd_standby_entity \
             hdd_temperature_entity \
             hdd_standby_entity
           do
-            grep -q "^  ${field}:" \
-              ufanctl-rust-dryrun/config.yaml
+            if ! grep -Eq "^  ${field}:" "$CONFIG"; then
+              echo "::error::Missing configuration field: $field"
+              exit 1
+            fi
+            echo "OK: $field"
           done
 
           echo "Disk entity configuration verified"
